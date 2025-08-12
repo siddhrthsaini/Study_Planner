@@ -1,17 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   Calendar,
   Clock,
   Target,
   TrendingUp,
   CheckCircle,
-  Circle,
   BookOpen,
-  Brain,
-  Database,
-  Code,
   BarChart3,
-  Settings,
   Trophy,
   Star,
   Play,
@@ -236,32 +231,6 @@ const StudyTracker = () => {
         mockTest: false,
         eveningReview: "30 minutes",
       },
-      4: {
-        date: "Friday, August 16",
-        phase: "Foundation Building",
-        week: 1,
-        focus: "Probability Fundamentals",
-        topics: [
-          "Mean, Median, Mode, Standard Deviation",
-          "Correlation and Covariance",
-        ],
-        schedule: [
-          {
-            time: "9:00-10:30",
-            topic: "Mean, Median, Mode, Standard Deviation",
-          },
-          { time: "10:45-12:15", topic: "Correlation and Covariance" },
-          {
-            time: "1:00-2:30",
-            topic: "Mixed Practice - 40 questions from Week 1 topics",
-          },
-        ],
-        questions: 40,
-        studyHours: 4,
-        isWeekend: false,
-        mockTest: false,
-        eveningReview: "30 minutes",
-      },
       5: {
         date: "Saturday, August 17",
         phase: "Foundation Building",
@@ -324,30 +293,7 @@ const StudyTracker = () => {
         mockTestDetails: "Week 1 comprehensive test - 100 questions (2 hours)",
         eveningReview: "Week 1 comprehensive test",
       },
-      6: {
-        date: "Sunday, August 18",
-        phase: "Foundation Building",
-        week: 1,
-        focus: "Probability Fundamentals",
-        topics: ["Continuous Random Variables", "Normal Distribution"],
-        schedule: [
-          { time: "9:00-10:30", topic: "Continuous Random Variables and PDF" },
-          { time: "10:45-12:15", topic: "Uniform Distribution (Continuous)" },
-          { time: "1:15-2:45", topic: "Exponential Distribution" },
-          { time: "3:00-4:30", topic: "Poisson Distribution" },
-          { time: "4:45-6:15", topic: "Normal Distribution" },
-          {
-            time: "6:15-7:15",
-            topic: "Practice - 45 questions on continuous distributions",
-          },
-        ],
-        questions: 45,
-        studyHours: 8,
-        isWeekend: true,
-        mockTest: true,
-        mockTestDetails: "Week 1 comprehensive test - 100 questions (2 hours)",
-        eveningReview: "Week 1 comprehensive test",
-      },
+
       // Week 2 (August 19-24, 2025) - Advanced Probability & Basic Linear Algebra
       7: {
         date: "Monday, August 19",
@@ -965,7 +911,7 @@ const StudyTracker = () => {
     }
   };
 
-  const saveUserData = () => {
+  const saveUserData = useCallback(() => {
     if (currentUser && users[currentUser]) {
       const updatedUsers = {
         ...users,
@@ -981,14 +927,14 @@ const StudyTracker = () => {
       setUsers(updatedUsers);
       localStorage.setItem("studyTracker_users", JSON.stringify(updatedUsers));
     }
-  };
+  }, [currentUser, users, currentDay, completedDays, dailyProgress, selectedPhase]);
 
   // Auto-save user data when state changes
   useEffect(() => {
     if (isAuthenticated && currentUser) {
       saveUserData();
     }
-  }, [currentDay, completedDays, dailyProgress, selectedPhase]);
+  }, [isAuthenticated, currentUser, saveUserData]);
 
   function calculateStreak() {
     let streak = 0;
