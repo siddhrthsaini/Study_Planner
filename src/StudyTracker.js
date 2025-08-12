@@ -1,5 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import { Calendar, Clock, Target, TrendingUp, CheckCircle, Circle, BookOpen, Brain, Database, Code, BarChart3, Settings, Trophy, Star, Play, Pause, RotateCcw, User, LogOut, LogIn, UserPlus } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import {
+  Calendar,
+  Clock,
+  Target,
+  TrendingUp,
+  CheckCircle,
+  Circle,
+  BookOpen,
+  Brain,
+  Database,
+  Code,
+  BarChart3,
+  Settings,
+  Trophy,
+  Star,
+  Play,
+  Pause,
+  RotateCcw,
+  User,
+  LogOut,
+  LogIn,
+  UserPlus,
+} from "lucide-react";
 
 const StudyTracker = () => {
   // Authentication states
@@ -7,7 +29,7 @@ const StudyTracker = () => {
   const [currentUser, setCurrentUser] = useState(null);
   const [showLogin, setShowLogin] = useState(true);
   const [users, setUsers] = useState(() => {
-    const savedUsers = localStorage.getItem('studyTracker_users');
+    const savedUsers = localStorage.getItem("studyTracker_users");
     return savedUsers ? JSON.parse(savedUsers) : {};
   });
 
@@ -18,7 +40,7 @@ const StudyTracker = () => {
   const [selectedPhase, setSelectedPhase] = useState(1);
   const [timerActive, setTimerActive] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(0);
-  const [currentSession, setCurrentSession] = useState('');
+  const [currentSession, setCurrentSession] = useState("");
 
   // Complete Study plan data structure for 172 days
   const studyPlan = {
@@ -30,33 +52,42 @@ const StudyTracker = () => {
         startDate: "Aug 13, 2025",
         endDate: "Sep 30, 2025",
         color: "bg-blue-500",
-        subjects: ["Probability", "Linear Algebra", "Calculus", "Programming Basics"],
+        subjects: [
+          "Probability",
+          "Linear Algebra",
+          "Calculus",
+          "Programming Basics",
+        ],
         totalDays: 49,
         weeklyTargets: {
           questions: "1400-1800",
           accuracy: "70%+",
-          studyHours: "28-56"
-        }
+          studyHours: "28-56",
+        },
       },
       {
         id: 2,
-        name: "Core Subjects Deep Dive", 
+        name: "Core Subjects Deep Dive",
         duration: "61 days",
         startDate: "Oct 1, 2025",
         endDate: "Nov 30, 2025",
         color: "bg-green-500",
-        subjects: ["Advanced Programming", "Database Management", "Machine Learning"],
+        subjects: [
+          "Advanced Programming",
+          "Database Management",
+          "Machine Learning",
+        ],
         totalDays: 61,
         weeklyTargets: {
           questions: "1400-1800",
           accuracy: "80%+",
-          studyHours: "28-56"
-        }
+          studyHours: "28-56",
+        },
       },
       {
         id: 3,
         name: "AI & Advanced Topics",
-        duration: "31 days", 
+        duration: "31 days",
         startDate: "Dec 1, 2025",
         endDate: "Dec 31, 2025",
         color: "bg-purple-500",
@@ -65,14 +96,14 @@ const StudyTracker = () => {
         weeklyTargets: {
           questions: "1400-1800",
           accuracy: "85%+",
-          studyHours: "28-56"
-        }
+          studyHours: "28-56",
+        },
       },
       {
         id: 4,
         name: "Final Revision & Mock Tests",
         duration: "31 days",
-        startDate: "Jan 1, 2026", 
+        startDate: "Jan 1, 2026",
         endDate: "Jan 31, 2026",
         color: "bg-red-500",
         subjects: ["Comprehensive Revision", "Mock Tests", "Speed Building"],
@@ -80,11 +111,11 @@ const StudyTracker = () => {
         weeklyTargets: {
           questions: "1400-1800",
           accuracy: "95%+",
-          studyHours: "28-56"
-        }
-      }
+          studyHours: "28-56",
+        },
+      },
     ],
-        
+
     dailySchedule: {
       // Phase 1: Foundation Building (Days 1-49)
       1: {
@@ -92,102 +123,160 @@ const StudyTracker = () => {
         phase: "Foundation Building",
         week: 1,
         focus: "Probability Fundamentals",
-        topics: ["Counting - Permutations and Combinations", "Sample Space, Events, Probability Axioms"],
+        topics: [
+          "Counting - Permutations and Combinations",
+          "Sample Space, Events, Probability Axioms",
+        ],
         schedule: [
-          { time: "9:00-10:30", topic: "Counting - Permutations and Combinations" },
+          {
+            time: "9:00-10:30",
+            topic: "Counting - Permutations and Combinations",
+          },
           { time: "10:30-10:45", topic: "Break" },
-          { time: "10:45-12:15", topic: "Sample Space, Events, Probability Axioms" },
+          {
+            time: "10:45-12:15",
+            topic: "Sample Space, Events, Probability Axioms",
+          },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Practice Problems - 30 questions on counting" }
+          {
+            time: "1:00-2:30",
+            topic: "Practice Problems - 30 questions on counting",
+          },
         ],
         questions: 30,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes concept revision"
+        eveningReview: "30 minutes concept revision",
       },
       2: {
-        date: "Wednesday, August 14", 
+        date: "Wednesday, August 14",
         phase: "Foundation Building",
         week: 1,
         focus: "Probability Fundamentals",
-        topics: ["Independent Events, Mutually Exclusive Events", "Marginal, Conditional, and Joint Probability"],
+        topics: [
+          "Independent Events, Mutually Exclusive Events",
+          "Marginal, Conditional, and Joint Probability",
+        ],
         schedule: [
-          { time: "9:00-10:30", topic: "Independent Events, Mutually Exclusive Events" },
+          {
+            time: "9:00-10:30",
+            topic: "Independent Events, Mutually Exclusive Events",
+          },
           { time: "10:30-10:45", topic: "Break" },
-          { time: "10:45-12:15", topic: "Marginal, Conditional, and Joint Probability" },
+          {
+            time: "10:45-12:15",
+            topic: "Marginal, Conditional, and Joint Probability",
+          },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Practice Problems - 35 questions" }
+          { time: "1:00-2:30", topic: "Practice Problems - 35 questions" },
         ],
         questions: 35,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       3: {
         date: "Thursday, August 15",
         phase: "Foundation Building",
         week: 1,
         focus: "Probability Fundamentals",
-        topics: ["Bayes Theorem - Theory and Applications", "Conditional Expectation and Variance"],
+        topics: [
+          "Bayes Theorem - Theory and Applications",
+          "Conditional Expectation and Variance",
+        ],
         schedule: [
-          { time: "9:00-10:30", topic: "Bayes Theorem - Theory and Applications" },
+          {
+            time: "9:00-10:30",
+            topic: "Bayes Theorem - Theory and Applications",
+          },
           { time: "10:30-10:45", topic: "Break" },
-          { time: "10:45-12:15", topic: "Conditional Expectation and Variance" },
+          {
+            time: "10:45-12:15",
+            topic: "Conditional Expectation and Variance",
+          },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Practice Problems - 30 Bayes theorem problems" }
+          {
+            time: "1:00-2:30",
+            topic: "Practice Problems - 30 Bayes theorem problems",
+          },
         ],
         questions: 30,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       4: {
         date: "Friday, August 16",
         phase: "Foundation Building",
         week: 1,
         focus: "Probability Fundamentals",
-        topics: ["Mean, Median, Mode, Standard Deviation", "Correlation and Covariance"],
+        topics: [
+          "Mean, Median, Mode, Standard Deviation",
+          "Correlation and Covariance",
+        ],
         schedule: [
-          { time: "9:00-10:30", topic: "Mean, Median, Mode, Standard Deviation" },
+          {
+            time: "9:00-10:30",
+            topic: "Mean, Median, Mode, Standard Deviation",
+          },
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "Correlation and Covariance" },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Mixed Practice - 40 questions from Week 1 topics" }
+          {
+            time: "1:00-2:30",
+            topic: "Mixed Practice - 40 questions from Week 1 topics",
+          },
         ],
         questions: 40,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       4: {
         date: "Friday, August 16",
         phase: "Foundation Building",
         week: 1,
         focus: "Probability Fundamentals",
-        topics: ["Mean, Median, Mode, Standard Deviation", "Correlation and Covariance"],
+        topics: [
+          "Mean, Median, Mode, Standard Deviation",
+          "Correlation and Covariance",
+        ],
         schedule: [
-          { time: "9:00-10:30", topic: "Mean, Median, Mode, Standard Deviation" },
+          {
+            time: "9:00-10:30",
+            topic: "Mean, Median, Mode, Standard Deviation",
+          },
           { time: "10:45-12:15", topic: "Correlation and Covariance" },
-          { time: "1:00-2:30", topic: "Mixed Practice - 40 questions from Week 1 topics" }
+          {
+            time: "1:00-2:30",
+            topic: "Mixed Practice - 40 questions from Week 1 topics",
+          },
         ],
         questions: 40,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       5: {
         date: "Saturday, August 17",
         phase: "Foundation Building",
         week: 1,
         focus: "Probability Fundamentals",
-        topics: ["Random Variables", "Discrete Distributions", "Continuous Distributions"],
+        topics: [
+          "Random Variables",
+          "Discrete Distributions",
+          "Continuous Distributions",
+        ],
         schedule: [
-          { time: "9:00-10:30", topic: "Random Variables - Discrete Random Variables" },
+          {
+            time: "9:00-10:30",
+            topic: "Random Variables - Discrete Random Variables",
+          },
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "Probability Mass Functions" },
           { time: "12:15-1:15", topic: "Lunch Break" },
@@ -196,13 +285,16 @@ const StudyTracker = () => {
           { time: "3:00-4:30", topic: "Bernoulli Distribution" },
           { time: "4:30-4:45", topic: "Break" },
           { time: "4:45-6:15", topic: "Binomial Distribution" },
-          { time: "6:15-7:15", topic: "Practice - 50 questions on discrete distributions" }
+          {
+            time: "6:15-7:15",
+            topic: "Practice - 50 questions on discrete distributions",
+          },
         ],
         questions: 50,
         studyHours: 8,
         isWeekend: true,
         mockTest: false,
-        eveningReview: "Weekly revision and notes compilation"
+        eveningReview: "Weekly revision and notes compilation",
       },
       6: {
         date: "Sunday, August 18",
@@ -220,14 +312,17 @@ const StudyTracker = () => {
           { time: "3:00-4:30", topic: "Poisson Distribution" },
           { time: "4:30-4:45", topic: "Break" },
           { time: "4:45-6:15", topic: "Normal Distribution" },
-          { time: "6:15-7:15", topic: "Practice - 45 questions on continuous distributions" }
+          {
+            time: "6:15-7:15",
+            topic: "Practice - 45 questions on continuous distributions",
+          },
         ],
         questions: 45,
         studyHours: 8,
         isWeekend: true,
         mockTest: true,
         mockTestDetails: "Week 1 comprehensive test - 100 questions (2 hours)",
-        eveningReview: "Week 1 comprehensive test"
+        eveningReview: "Week 1 comprehensive test",
       },
       6: {
         date: "Sunday, August 18",
@@ -241,14 +336,17 @@ const StudyTracker = () => {
           { time: "1:15-2:45", topic: "Exponential Distribution" },
           { time: "3:00-4:30", topic: "Poisson Distribution" },
           { time: "4:45-6:15", topic: "Normal Distribution" },
-          { time: "6:15-7:15", topic: "Practice - 45 questions on continuous distributions" }
+          {
+            time: "6:15-7:15",
+            topic: "Practice - 45 questions on continuous distributions",
+          },
         ],
         questions: 45,
         studyHours: 8,
         isWeekend: true,
         mockTest: true,
         mockTestDetails: "Week 1 comprehensive test - 100 questions (2 hours)",
-        eveningReview: "Week 1 comprehensive test"
+        eveningReview: "Week 1 comprehensive test",
       },
       // Week 2 (August 19-24, 2025) - Advanced Probability & Basic Linear Algebra
       7: {
@@ -256,19 +354,28 @@ const StudyTracker = () => {
         phase: "Foundation Building",
         week: 2,
         focus: "Advanced Probability & Basic Linear Algebra",
-        topics: ["Standard Normal Distribution", "t-distribution and Chi-squared Distribution"],
+        topics: [
+          "Standard Normal Distribution",
+          "t-distribution and Chi-squared Distribution",
+        ],
         schedule: [
           { time: "9:00-10:30", topic: "Standard Normal Distribution" },
           { time: "10:30-10:45", topic: "Break" },
-          { time: "10:45-12:15", topic: "t-distribution and Chi-squared Distribution" },
+          {
+            time: "10:45-12:15",
+            topic: "t-distribution and Chi-squared Distribution",
+          },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Practice - 35 questions on normal distributions" }
+          {
+            time: "1:00-2:30",
+            topic: "Practice - 35 questions on normal distributions",
+          },
         ],
         questions: 35,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       8: {
         date: "Tuesday, August 20",
@@ -281,13 +388,16 @@ const StudyTracker = () => {
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "Conditional PDF" },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Central Limit Theorem - Theory and Applications" }
+          {
+            time: "1:00-2:30",
+            topic: "Central Limit Theorem - Theory and Applications",
+          },
         ],
         questions: 30,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       9: {
         date: "Wednesday, August 21",
@@ -300,13 +410,13 @@ const StudyTracker = () => {
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "z-test and t-test" },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Chi-squared test" }
+          { time: "1:00-2:30", topic: "Chi-squared test" },
         ],
         questions: 35,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       10: {
         date: "Thursday, August 22",
@@ -319,13 +429,13 @@ const StudyTracker = () => {
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "Linear Dependence and Independence" },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Matrix Fundamentals" }
+          { time: "1:00-2:30", topic: "Matrix Fundamentals" },
         ],
         questions: 25,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       11: {
         date: "Friday, August 23",
@@ -338,13 +448,13 @@ const StudyTracker = () => {
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "Idempotent Matrix, Partition Matrix" },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Matrix Properties Practice" }
+          { time: "1:00-2:30", topic: "Matrix Properties Practice" },
         ],
         questions: 30,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       12: {
         date: "Saturday, August 24",
@@ -355,19 +465,28 @@ const StudyTracker = () => {
         schedule: [
           { time: "9:00-11:00", topic: "Probability Complete Revision" },
           { time: "11:00-11:15", topic: "Break" },
-          { time: "11:15-1:15", topic: "Mock Test 1 - Probability (100 questions)" },
+          {
+            time: "11:15-1:15",
+            topic: "Mock Test 1 - Probability (100 questions)",
+          },
           { time: "1:15-2:15", topic: "Lunch Break" },
-          { time: "2:15-4:15", topic: "Quadratic Forms and Systems of Linear Equations" },
+          {
+            time: "2:15-4:15",
+            topic: "Quadratic Forms and Systems of Linear Equations",
+          },
           { time: "4:15-4:30", topic: "Break" },
           { time: "4:30-6:30", topic: "Gaussian Elimination" },
-          { time: "6:30-7:30", topic: "Practice - 40 linear equations problems" }
+          {
+            time: "6:30-7:30",
+            topic: "Practice - 40 linear equations problems",
+          },
         ],
         questions: 140,
         studyHours: 8,
         isWeekend: true,
         mockTest: true,
         mockTestDetails: "Mock Test 1 - Probability (100 questions)",
-        eveningReview: "Performance analysis"
+        eveningReview: "Performance analysis",
       },
       13: {
         date: "Sunday, August 25",
@@ -376,23 +495,26 @@ const StudyTracker = () => {
         focus: "Advanced Probability & Basic Linear Algebra",
         topics: ["Eigenvalues and Eigenvectors", "Determinant, Rank, Nullity"],
         schedule: [
-          { time: "9:00-12:00", topic: "Eigenvalues and Eigenvectors (3 hours)" },
+          {
+            time: "9:00-12:00",
+            topic: "Eigenvalues and Eigenvectors (3 hours)",
+          },
           { time: "12:00-1:00", topic: "Lunch Break" },
           { time: "1:00-4:00", topic: "Determinant, Rank, Nullity (3 hours)" },
           { time: "4:00-4:15", topic: "Break" },
           { time: "4:15-6:15", topic: "Practice - 50 eigen problems" },
-          { time: "6:15-7:15", topic: "Week 2 concepts review" }
+          { time: "6:15-7:15", topic: "Week 2 concepts review" },
         ],
         questions: 50,
         studyHours: 8,
         isWeekend: true,
         mockTest: false,
-        eveningReview: "Week 2 concepts (2 hours)"
+        eveningReview: "Week 2 concepts (2 hours)",
       },
-      
+
       // Continue with more days...
       // Phase 1 continues with more days (14-49)...
-      
+
       // Phase 2: Core Subjects Deep Dive (October 1 - November 30, 2025) - 61 Days
       50: {
         date: "Tuesday, October 1",
@@ -401,17 +523,20 @@ const StudyTracker = () => {
         focus: "Programming Deep Dive Begins",
         topics: ["Advanced Python - OOP", "Classes, Objects, Inheritance"],
         schedule: [
-          { time: "9:00-10:30", topic: "Advanced Python - Object Oriented Programming" },
+          {
+            time: "9:00-10:30",
+            topic: "Advanced Python - Object Oriented Programming",
+          },
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "Classes, Objects, Inheritance" },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "OOP Implementation - 15 programs" }
+          { time: "1:00-2:30", topic: "OOP Implementation - 15 programs" },
         ],
         questions: 15,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "30 minutes"
+        eveningReview: "30 minutes",
       },
       80: {
         date: "Thursday, October 31",
@@ -420,16 +545,19 @@ const StudyTracker = () => {
         focus: "Database Phase Completion",
         topics: ["Database Comprehensive Mock Test"],
         schedule: [
-          { time: "9:00-12:00", topic: "Database Comprehensive Mock Test (100 questions)" },
+          {
+            time: "9:00-12:00",
+            topic: "Database Comprehensive Mock Test (100 questions)",
+          },
           { time: "12:00-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:00", topic: "Test Analysis and Review" }
+          { time: "1:00-2:00", topic: "Test Analysis and Review" },
         ],
         questions: 100,
         studyHours: 4,
         isWeekend: false,
         mockTest: true,
         mockTestDetails: "Database Comprehensive Mock Test (100 questions)",
-        eveningReview: "Database phase completion analysis"
+        eveningReview: "Database phase completion analysis",
       },
       81: {
         date: "Friday, November 1",
@@ -442,13 +570,13 @@ const StudyTracker = () => {
           { time: "10:30-10:45", topic: "Break" },
           { time: "10:45-12:15", topic: "Linear Algebra for ML" },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Math Practice - 25 problems" }
+          { time: "1:00-2:30", topic: "Math Practice - 25 problems" },
         ],
         questions: 25,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "ML preparation"
+        eveningReview: "ML preparation",
       },
       110: {
         date: "Saturday, November 30",
@@ -457,20 +585,24 @@ const StudyTracker = () => {
         focus: "Phase 2 Completion",
         topics: ["ML Comprehensive Mock Test", "Phase Analysis"],
         schedule: [
-          { time: "9:00-12:00", topic: "Machine Learning Comprehensive Mock Test (120 questions)" },
+          {
+            time: "9:00-12:00",
+            topic: "Machine Learning Comprehensive Mock Test (120 questions)",
+          },
           { time: "12:00-1:00", topic: "Lunch Break" },
           { time: "1:00-3:00", topic: "Test Analysis and Error Review" },
           { time: "3:00-3:15", topic: "Break" },
           { time: "3:15-5:15", topic: "Targeted Practice on Weak Areas" },
           { time: "5:15-5:30", topic: "Break" },
-          { time: "5:30-7:30", topic: "ML Implementation Projects Review" }
+          { time: "5:30-7:30", topic: "ML Implementation Projects Review" },
         ],
         questions: 150,
         studyHours: 8,
         isWeekend: true,
         mockTest: true,
-        mockTestDetails: "Machine Learning Comprehensive Mock Test (120 questions)",
-        eveningReview: "Phase 2 completion analysis"
+        mockTestDetails:
+          "Machine Learning Comprehensive Mock Test (120 questions)",
+        eveningReview: "Phase 2 completion analysis",
       },
       // Phase 3: AI & Advanced Topics (December 1-31, 2025) - 31 Days
       111: {
@@ -478,7 +610,11 @@ const StudyTracker = () => {
         phase: "AI & Advanced Topics",
         week: 17,
         focus: "AI Search Algorithms Deep Dive",
-        topics: ["AI Search Algorithms", "BFS Implementation", "DFS Variations"],
+        topics: [
+          "AI Search Algorithms",
+          "BFS Implementation",
+          "DFS Variations",
+        ],
         schedule: [
           { time: "9:00-10:30", topic: "AI Search Algorithms Deep Dive" },
           { time: "10:30-10:45", topic: "Break" },
@@ -489,13 +625,16 @@ const StudyTracker = () => {
           { time: "3:00-4:30", topic: "Uniform Cost Search" },
           { time: "4:30-4:45", topic: "Break" },
           { time: "4:45-6:15", topic: "Iterative Deepening Search" },
-          { time: "6:15-7:15", topic: "Search Algorithm Implementation - 15 coding problems" }
+          {
+            time: "6:15-7:15",
+            topic: "Search Algorithm Implementation - 15 coding problems",
+          },
         ],
         questions: 15,
         studyHours: 8,
         isWeekend: true,
         mockTest: false,
-        eveningReview: "AI Phase 3 launch preparation"
+        eveningReview: "AI Phase 3 launch preparation",
       },
       141: {
         date: "Tuesday, December 31",
@@ -504,16 +643,22 @@ const StudyTracker = () => {
         focus: "Phase 3 Completion",
         topics: ["AI Comprehensive Mock Test", "Phase 3 Analysis"],
         schedule: [
-          { time: "9:00-12:00", topic: "AI Comprehensive Mock Test (100 questions)" },
+          {
+            time: "9:00-12:00",
+            topic: "AI Comprehensive Mock Test (100 questions)",
+          },
           { time: "12:00-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:00", topic: "Test Analysis and Phase 3 Completion Review" }
+          {
+            time: "1:00-2:00",
+            topic: "Test Analysis and Phase 3 Completion Review",
+          },
         ],
         questions: 100,
         studyHours: 4,
         isWeekend: false,
         mockTest: true,
         mockTestDetails: "AI Comprehensive Mock Test (100 questions)",
-        eveningReview: "Phase 3 completion analysis and Phase 4 preparation"
+        eveningReview: "Phase 3 completion analysis and Phase 4 preparation",
       },
       // Phase 4: Final Revision & Mock Tests (January 1-31, 2026) - 31 Days
       142: {
@@ -523,17 +668,26 @@ const StudyTracker = () => {
         focus: "Subject-wise Intensive Revision",
         topics: ["Probability Complete Revision", "High-Yield Formulas"],
         schedule: [
-          { time: "9:00-10:30", topic: "Probability and Statistics Complete Revision" },
+          {
+            time: "9:00-10:30",
+            topic: "Probability and Statistics Complete Revision",
+          },
           { time: "10:30-10:45", topic: "Break" },
-          { time: "10:45-12:15", topic: "High-Yield Formula Review and Memory Techniques" },
+          {
+            time: "10:45-12:15",
+            topic: "High-Yield Formula Review and Memory Techniques",
+          },
           { time: "12:15-1:00", topic: "Lunch Break" },
-          { time: "1:00-2:30", topic: "Rapid-Fire Practice - 60 Probability Problems" }
+          {
+            time: "1:00-2:30",
+            topic: "Rapid-Fire Practice - 60 Probability Problems",
+          },
         ],
         questions: 60,
         studyHours: 4,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "New Year resolution - AIR 1 commitment"
+        eveningReview: "New Year resolution - AIR 1 commitment",
       },
       145: {
         date: "Saturday, January 4",
@@ -542,21 +696,32 @@ const StudyTracker = () => {
         focus: "Full-Length Mock Test 1",
         topics: ["Complete Syllabus Mock Test", "Performance Analysis"],
         schedule: [
-          { time: "9:00-11:00", topic: "Full-Length Mock Test 1 - Complete Syllabus (150 questions)" },
+          {
+            time: "9:00-11:00",
+            topic:
+              "Full-Length Mock Test 1 - Complete Syllabus (150 questions)",
+          },
           { time: "11:00-11:15", topic: "Break" },
           { time: "11:15-1:15", topic: "Detailed Performance Analysis" },
           { time: "1:15-2:15", topic: "Lunch Break" },
-          { time: "2:15-4:15", topic: "Targeted Practice - Weak Areas (100 problems)" },
+          {
+            time: "2:15-4:15",
+            topic: "Targeted Practice - Weak Areas (100 problems)",
+          },
           { time: "4:15-4:30", topic: "Break" },
           { time: "4:30-6:30", topic: "Programming and Algorithms Revision" },
-          { time: "6:30-7:30", topic: "Additional Practice - 50 Programming Problems" }
+          {
+            time: "6:30-7:30",
+            topic: "Additional Practice - 50 Programming Problems",
+          },
         ],
         questions: 300,
         studyHours: 8,
         isWeekend: true,
         mockTest: true,
-        mockTestDetails: "Full-Length Mock Test 1 - Complete Syllabus (150 questions)",
-        eveningReview: "Performance tracking and strategy adjustment"
+        mockTestDetails:
+          "Full-Length Mock Test 1 - Complete Syllabus (150 questions)",
+        eveningReview: "Performance tracking and strategy adjustment",
       },
       166: {
         date: "Saturday, January 25",
@@ -565,20 +730,27 @@ const StudyTracker = () => {
         focus: "Final Mock Test",
         topics: ["Complete Exam Simulation", "Ultimate Performance Analysis"],
         schedule: [
-          { time: "9:00-12:00", topic: "Final Mock Test - Complete Exam Simulation (180 questions)" },
+          {
+            time: "9:00-12:00",
+            topic: "Final Mock Test - Complete Exam Simulation (180 questions)",
+          },
           { time: "12:00-12:15", topic: "Break" },
           { time: "12:15-2:15", topic: "Ultimate Performance Analysis" },
           { time: "2:15-3:15", topic: "Lunch Break" },
           { time: "3:15-5:15", topic: "Peak Performance Optimization" },
           { time: "5:15-5:30", topic: "Break" },
-          { time: "5:30-7:30", topic: "Mastery Confirmation Session - 100 problems" }
+          {
+            time: "5:30-7:30",
+            topic: "Mastery Confirmation Session - 100 problems",
+          },
         ],
         questions: 280,
         studyHours: 8,
         isWeekend: true,
         mockTest: true,
-        mockTestDetails: "Final Mock Test - Complete Exam Simulation (180 questions)",
-        eveningReview: "Final mock analysis and readiness confirmation"
+        mockTestDetails:
+          "Final Mock Test - Complete Exam Simulation (180 questions)",
+        eveningReview: "Final mock analysis and readiness confirmation",
       },
       172: {
         date: "Friday, January 31",
@@ -587,43 +759,47 @@ const StudyTracker = () => {
         focus: "Last-minute Preparation - EXAM DAY PREPARATION",
         topics: ["Final Formula Review", "Positive Mindset Reinforcement"],
         schedule: [
-          { time: "9:00-10:00", topic: "Last-minute Important Formulas Glance" },
+          {
+            time: "9:00-10:00",
+            topic: "Last-minute Important Formulas Glance",
+          },
           { time: "10:00-10:15", topic: "Break" },
-          { time: "10:15-11:00", topic: "Positive Mindset Reinforcement" }
+          { time: "10:15-11:00", topic: "Positive Mindset Reinforcement" },
         ],
         questions: 0,
         studyHours: 2,
         isWeekend: false,
         mockTest: false,
-        eveningReview: "Complete rest, relaxation, and exam preparation logistics - READY FOR AIR 1!"
-      }
+        eveningReview:
+          "Complete rest, relaxation, and exam preparation logistics - READY FOR AIR 1!",
+      },
     },
-    
+
     // Subject-wise daily targets
     subjectTargets: {
       "Probability & Statistics": { min: 40, max: 50 },
       "Linear Algebra": { min: 35, max: 45 },
-      "Calculus": { min: 25, max: 35 },
-      "Programming": { min: 15, max: 25 },
-      "Database": { min: 30, max: 40 },
+      Calculus: { min: 25, max: 35 },
+      Programming: { min: 15, max: 25 },
+      Database: { min: 30, max: 40 },
       "Machine Learning": { min: 35, max: 45 },
-      "AI": { min: 30, max: 40 }
+      AI: { min: 30, max: 40 },
     },
-    
+
     // Weekly assessment schedule
     weeklyAssessments: {
       saturday: "Full-length mock test (3 hours)",
-      sunday: "Previous week revision + weak area practice"
+      sunday: "Previous week revision + weak area practice",
     },
-    
+
     // Success metrics by phase
     successMetrics: {
       1: { accuracy: "75%+", description: "solid foundation" },
       2: { accuracy: "85%+", description: "application mastery" },
       3: { accuracy: "90%+", description: "advanced concepts" },
-      4: { accuracy: "95%+", description: "AIR 1 performance level" }
+      4: { accuracy: "95%+", description: "AIR 1 performance level" },
     },
-    
+
     // Total targets - Comprehensive Study Plan
     totalTargets: {
       totalQuestions: 26000,
@@ -635,9 +811,9 @@ const StudyTracker = () => {
       phase4Questions: 6500,
       targetRank: "AIR 1",
       examDate: "February 2026",
-      dailyQuestionRange: "25-50 questions (varies by topic complexity)"
+      dailyQuestionRange: "25-50 questions (varies by topic complexity)",
     },
-    
+
     // Resource recommendations
     resources: {
       books: {
@@ -645,23 +821,23 @@ const StudyTracker = () => {
         linearAlgebra: "Gilbert Strang",
         machineLearning: "Bishop, Murphy",
         ai: "Russell & Norvig",
-        programming: "Python for Data Analysis"
+        programming: "Python for Data Analysis",
       },
       platforms: {
         programming: "LeetCode",
         ml: "Kaggle",
         algorithms: "HackerRank",
-        concepts: "GeeksforGeeks"
-      }
+        concepts: "GeeksforGeeks",
+      },
     },
-    
+
     // Monthly milestones
     monthlyMilestones: {
       month1: { target: "Foundation complete, 70%+ accuracy" },
       month2: { target: "All subjects covered, 80%+ accuracy" },
       month3: { target: "Advanced topics mastery, 85%+ accuracy" },
-      month4: { target: "Mock tests 90%+, AIR 1 level performance" }
-    }
+      month4: { target: "Mock tests 90%+, AIR 1 level performance" },
+    },
   };
 
   // Comprehensive performance data
@@ -671,53 +847,63 @@ const StudyTracker = () => {
     totalQuestionsCompleted: Array.from(completedDays).reduce((sum, day) => {
       return sum + (dailyProgress[day]?.questionsCompleted || 0);
     }, 0),
-    averageAccuracy: Array.from(completedDays).reduce((sum, day) => {
-      return sum + (dailyProgress[day]?.accuracy || 0);
-    }, 0) / (completedDays.size || 1),
+    averageAccuracy:
+      Array.from(completedDays).reduce((sum, day) => {
+        return sum + (dailyProgress[day]?.accuracy || 0);
+      }, 0) / (completedDays.size || 1),
     currentStreak: calculateStreak(),
     totalStudyHours: Array.from(completedDays).reduce((sum, day) => {
       return sum + (dailyProgress[day]?.hoursStudied || 0);
     }, 0),
-    
+
     // Phase-wise progress
     phaseProgress: {
       1: { completed: Math.min(currentDay, 49), total: 49 },
       2: { completed: Math.max(0, Math.min(currentDay - 49, 61)), total: 61 },
       3: { completed: Math.max(0, Math.min(currentDay - 110, 31)), total: 31 },
-      4: { completed: Math.max(0, Math.min(currentDay - 141, 31)), total: 31 }
+      4: { completed: Math.max(0, Math.min(currentDay - 141, 31)), total: 31 },
     },
-    
+
     // Weekly targets tracking
     weeklyStats: {
       currentWeek: Math.ceil(currentDay / 7),
       questionsThisWeek: Array.from(completedDays)
-        .filter(day => Math.ceil(day / 7) === Math.ceil(currentDay / 7))
-        .reduce((sum, day) => sum + (dailyProgress[day]?.questionsCompleted || 0), 0),
+        .filter((day) => Math.ceil(day / 7) === Math.ceil(currentDay / 7))
+        .reduce(
+          (sum, day) => sum + (dailyProgress[day]?.questionsCompleted || 0),
+          0
+        ),
       hoursThisWeek: Array.from(completedDays)
-        .filter(day => Math.ceil(day / 7) === Math.ceil(currentDay / 7))
-        .reduce((sum, day) => sum + (dailyProgress[day]?.hoursStudied || 0), 0)
+        .filter((day) => Math.ceil(day / 7) === Math.ceil(currentDay / 7))
+        .reduce((sum, day) => sum + (dailyProgress[day]?.hoursStudied || 0), 0),
     },
-    
+
     // Progress towards total targets
     progressToTarget: {
-      questions: (Array.from(completedDays).reduce((sum, day) => {
-        return sum + (dailyProgress[day]?.questionsCompleted || 0);
-      }, 0) / 26000) * 100,
-      hours: (Array.from(completedDays).reduce((sum, day) => {
-        return sum + (dailyProgress[day]?.hoursStudied || 0);
-      }, 0) / 1088) * 100,
-      days: (completedDays.size / 172) * 100
+      questions:
+        (Array.from(completedDays).reduce((sum, day) => {
+          return sum + (dailyProgress[day]?.questionsCompleted || 0);
+        }, 0) /
+          26000) *
+        100,
+      hours:
+        (Array.from(completedDays).reduce((sum, day) => {
+          return sum + (dailyProgress[day]?.hoursStudied || 0);
+        }, 0) /
+          1088) *
+        100,
+      days: (completedDays.size / 172) * 100,
     },
-    
+
     // Current phase info
     currentPhase: getCurrentPhase(),
-    
+
     // Mock test tracking
-    mockTestsCompleted: Array.from(completedDays).filter(day => 
-      studyPlan.dailySchedule[day]?.mockTest
-    ).length
+    mockTestsCompleted: Array.from(completedDays).filter(
+      (day) => studyPlan.dailySchedule[day]?.mockTest
+    ).length,
   };
-  
+
   function getCurrentPhase() {
     if (currentDay <= 49) return 1;
     if (currentDay <= 110) return 2;
@@ -740,7 +926,7 @@ const StudyTracker = () => {
     if (users[username]) {
       return false; // User already exists
     }
-    
+
     const newUsers = {
       ...users,
       [username]: {
@@ -750,12 +936,12 @@ const StudyTracker = () => {
         currentDay: 1,
         completedDays: [],
         dailyProgress: {},
-        selectedPhase: 1
-      }
+        selectedPhase: 1,
+      },
     };
-    
+
     setUsers(newUsers);
-    localStorage.setItem('studyTracker_users', JSON.stringify(newUsers));
+    localStorage.setItem("studyTracker_users", JSON.stringify(newUsers));
     setCurrentUser(username);
     setIsAuthenticated(true);
     loadUserData(username);
@@ -789,11 +975,11 @@ const StudyTracker = () => {
           completedDays: Array.from(completedDays),
           dailyProgress,
           selectedPhase,
-          lastUpdated: new Date().toISOString()
-        }
+          lastUpdated: new Date().toISOString(),
+        },
       };
       setUsers(updatedUsers);
-      localStorage.setItem('studyTracker_users', JSON.stringify(updatedUsers));
+      localStorage.setItem("studyTracker_users", JSON.stringify(updatedUsers));
     }
   };
 
@@ -818,7 +1004,7 @@ const StudyTracker = () => {
     let interval = null;
     if (timerActive) {
       interval = setInterval(() => {
-        setTimerSeconds(seconds => seconds + 1);
+        setTimerSeconds((seconds) => seconds + 1);
       }, 1000);
     } else if (!timerActive && timerSeconds !== 0) {
       clearInterval(interval);
@@ -830,14 +1016,16 @@ const StudyTracker = () => {
     const hrs = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
     const secs = seconds % 60;
-    return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    return `${hrs.toString().padStart(2, "0")}:${mins
+      .toString()
+      .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
   const markDayComplete = (day, questionsCompleted, accuracy, hoursStudied) => {
-    setCompletedDays(prev => new Set([...prev, day]));
-    setDailyProgress(prev => ({
+    setCompletedDays((prev) => new Set([...prev, day]));
+    setDailyProgress((prev) => ({
       ...prev,
-      [day]: { questionsCompleted, accuracy, hoursStudied }
+      [day]: { questionsCompleted, accuracy, hoursStudied },
     }));
   };
 
@@ -846,14 +1034,14 @@ const StudyTracker = () => {
     if (dayData) {
       return dayData;
     }
-    
+
     // Generate default data for days not explicitly defined
     const phase = getCurrentPhase();
     const phaseInfo = studyPlan.phases[phase - 1];
     // August 13, 2025 is Wednesday (day 1), so weekends are days where (currentDay + 2) % 7 === 0 or 6
     const dayOfWeek = (currentDay + 2) % 7; // 0=Sunday, 1=Monday, ..., 6=Saturday
     const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-    
+
     return {
       date: `Day ${currentDay}`,
       phase: phaseInfo.name,
@@ -862,19 +1050,29 @@ const StudyTracker = () => {
       topics: [`${phaseInfo.subjects[0]} Study Session`],
       schedule: [
         { time: "9:00-10:30", topic: `${phaseInfo.subjects[0]} - Theory` },
-        { time: "10:45-12:15", topic: `${phaseInfo.subjects[1] || phaseInfo.subjects[0]} - Applications` },
-        { time: isWeekend ? "1:15-2:45" : "1:00-2:30", topic: "Practice Problems" },
-        ...(isWeekend ? [
-          { time: "3:00-4:30", topic: "Advanced Topics" },
-          { time: "4:45-6:15", topic: "Implementation Practice" },
-          { time: "6:15-7:15", topic: "Additional Practice" }
-        ] : [])
+        {
+          time: "10:45-12:15",
+          topic: `${
+            phaseInfo.subjects[1] || phaseInfo.subjects[0]
+          } - Applications`,
+        },
+        {
+          time: isWeekend ? "1:15-2:45" : "1:00-2:30",
+          topic: "Practice Problems",
+        },
+        ...(isWeekend
+          ? [
+              { time: "3:00-4:30", topic: "Advanced Topics" },
+              { time: "4:45-6:15", topic: "Implementation Practice" },
+              { time: "6:15-7:15", topic: "Additional Practice" },
+            ]
+          : []),
       ],
       questions: isWeekend ? 50 : 30,
       studyHours: isWeekend ? 8 : 4,
       isWeekend: isWeekend,
       mockTest: isWeekend && currentDay % 14 === 0,
-      eveningReview: "30 minutes review"
+      eveningReview: "30 minutes review",
     };
   };
 
@@ -882,16 +1080,16 @@ const StudyTracker = () => {
 
   // Authentication Components
   const LoginForm = () => {
-    const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
 
     const handleSubmit = (e) => {
       e.preventDefault();
       if (handleLogin(username, password)) {
-        setError('');
+        setError("");
       } else {
-        setError('Invalid username or password');
+        setError("Invalid username or password");
       }
     };
 
@@ -908,7 +1106,9 @@ const StudyTracker = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Username
+              </label>
               <input
                 type="text"
                 value={username}
@@ -919,7 +1119,9 @@ const StudyTracker = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Password
+              </label>
               <input
                 type="password"
                 value={password}
@@ -955,26 +1157,26 @@ const StudyTracker = () => {
   };
 
   const SignupForm = () => {
-    const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
-    const [confirmPassword, setConfirmPassword] = useState('');
-    const [targetRank, setTargetRank] = useState('Top 10');
-    const [error, setError] = useState('');
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [targetRank, setTargetRank] = useState("Top 10");
+    const [error, setError] = useState("");
 
     const handleSubmit = (e) => {
       e.preventDefault();
       if (password !== confirmPassword) {
-        setError('Passwords do not match');
+        setError("Passwords do not match");
         return;
       }
       if (password.length < 6) {
-        setError('Password must be at least 6 characters');
+        setError("Password must be at least 6 characters");
         return;
       }
       if (handleSignup(username, password, targetRank)) {
-        setError('');
+        setError("");
       } else {
-        setError('Username already exists');
+        setError("Username already exists");
       }
     };
 
@@ -991,7 +1193,9 @@ const StudyTracker = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Username
+              </label>
               <input
                 type="text"
                 value={username}
@@ -1002,7 +1206,9 @@ const StudyTracker = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Target Rank</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Target Rank
+              </label>
               <select
                 value={targetRank}
                 onChange={(e) => setTargetRank(e.target.value)}
@@ -1015,7 +1221,9 @@ const StudyTracker = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Password
+              </label>
               <input
                 type="password"
                 value={password}
@@ -1026,7 +1234,9 @@ const StudyTracker = () => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Confirm Password
+              </label>
               <input
                 type="password"
                 value={confirmPassword}
@@ -1077,17 +1287,26 @@ const StudyTracker = () => {
                 <BookOpen className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Study Tracker</h1>
-                <p className="text-sm text-gray-600">Target: {users[currentUser]?.targetRank || 'Top 10'} | Journey to Excellence</p>
+                <h1 className="text-2xl font-bold text-gray-900">
+                  Study Tracker
+                </h1>
+                <p className="text-sm text-gray-600">
+                  Target: {users[currentUser]?.targetRank || "Top 10"} | Journey
+                  to Excellence
+                </p>
               </div>
             </div>
-            
+
             <div className="flex items-center gap-6">
               <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">Day {currentDay}/172</div>
-                <div className="text-sm text-gray-500">{Math.round((currentDay/172)*100)}% Complete</div>
+                <div className="text-2xl font-bold text-blue-600">
+                  Day {currentDay}/172
+                </div>
+                <div className="text-sm text-gray-500">
+                  {Math.round((currentDay / 172) * 100)}% Complete
+                </div>
               </div>
-              
+
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <User className="w-4 h-4" />
@@ -1108,42 +1327,61 @@ const StudyTracker = () => {
 
       {/* Main Dashboard */}
       <div className="max-w-7xl mx-auto p-6 space-y-6">
-                
         {/* Performance Overview Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 text-sm font-medium">Days Completed</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{performanceData.totalDaysCompleted}/172</p>
-                <p className="text-green-600 text-xs font-medium mt-1">{performanceData.progressToTarget.days.toFixed(1)}% Complete</p>
+                <p className="text-gray-600 text-sm font-medium">
+                  Days Completed
+                </p>
+                <p className="text-2xl font-bold text-gray-900 mt-1">
+                  {performanceData.totalDaysCompleted}/172
+                </p>
+                <p className="text-green-600 text-xs font-medium mt-1">
+                  {performanceData.progressToTarget.days.toFixed(1)}% Complete
+                </p>
               </div>
               <div className="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center">
                 <CheckCircle className="w-6 h-6 text-green-600" />
               </div>
             </div>
           </div>
-                    
+
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 text-sm font-medium">Questions Solved</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{performanceData.totalQuestionsCompleted.toLocaleString()}</p>
-                <p className="text-blue-600 text-xs font-medium mt-1">Target: 26,000</p>
+                <p className="text-gray-600 text-sm font-medium">
+                  Questions Solved
+                </p>
+                <p className="text-2xl font-bold text-gray-900 mt-1">
+                  {performanceData.totalQuestionsCompleted.toLocaleString()}
+                </p>
+                <p className="text-blue-600 text-xs font-medium mt-1">
+                  Target: 26,000
+                </p>
               </div>
               <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
                 <Target className="w-6 h-6 text-blue-600" />
               </div>
             </div>
           </div>
-                    
+
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 text-sm font-medium">Average Accuracy</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{performanceData.averageAccuracy.toFixed(1)}%</p>
+                <p className="text-gray-600 text-sm font-medium">
+                  Average Accuracy
+                </p>
+                <p className="text-2xl font-bold text-gray-900 mt-1">
+                  {performanceData.averageAccuracy.toFixed(1)}%
+                </p>
                 <p className="text-purple-600 text-xs font-medium mt-1">
-                  Target: {studyPlan.successMetrics[performanceData.currentPhase]?.accuracy}
+                  Target:{" "}
+                  {
+                    studyPlan.successMetrics[performanceData.currentPhase]
+                      ?.accuracy
+                  }
                 </p>
               </div>
               <div className="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center">
@@ -1151,26 +1389,36 @@ const StudyTracker = () => {
               </div>
             </div>
           </div>
-                    
+
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-gray-600 text-sm font-medium">Study Hours</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{performanceData.totalStudyHours}</p>
-                <p className="text-orange-600 text-xs font-medium mt-1">Target: 1,088</p>
+                <p className="text-2xl font-bold text-gray-900 mt-1">
+                  {performanceData.totalStudyHours}
+                </p>
+                <p className="text-orange-600 text-xs font-medium mt-1">
+                  Target: 1,088
+                </p>
               </div>
               <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center">
                 <Clock className="w-6 h-6 text-orange-600" />
               </div>
             </div>
           </div>
-          
+
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-gray-600 text-sm font-medium">Current Streak</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">{performanceData.currentStreak}</p>
-                <p className="text-indigo-600 text-xs font-medium mt-1">Mock Tests: {performanceData.mockTestsCompleted}</p>
+                <p className="text-gray-600 text-sm font-medium">
+                  Current Streak
+                </p>
+                <p className="text-2xl font-bold text-gray-900 mt-1">
+                  {performanceData.currentStreak}
+                </p>
+                <p className="text-indigo-600 text-xs font-medium mt-1">
+                  Mock Tests: {performanceData.mockTestsCompleted}
+                </p>
               </div>
               <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center">
                 <Star className="w-6 h-6 text-indigo-600" />
@@ -1178,7 +1426,7 @@ const StudyTracker = () => {
             </div>
           </div>
         </div>
-        
+
         {/* Weekly Progress Card */}
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
           <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
@@ -1187,14 +1435,26 @@ const StudyTracker = () => {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-gray-50 p-4 rounded-xl">
-              <p className="text-gray-600 text-sm font-medium">Questions This Week</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{performanceData.weeklyStats.questionsThisWeek}</p>
-              <p className="text-blue-600 text-xs font-medium mt-1">Target: 1,400-1,800</p>
+              <p className="text-gray-600 text-sm font-medium">
+                Questions This Week
+              </p>
+              <p className="text-2xl font-bold text-gray-900 mt-1">
+                {performanceData.weeklyStats.questionsThisWeek}
+              </p>
+              <p className="text-blue-600 text-xs font-medium mt-1">
+                Target: 1,400-1,800
+              </p>
             </div>
             <div className="bg-gray-50 p-4 rounded-xl">
-              <p className="text-gray-600 text-sm font-medium">Hours This Week</p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">{performanceData.weeklyStats.hoursThisWeek}</p>
-              <p className="text-blue-600 text-xs font-medium mt-1">Target: 28-56</p>
+              <p className="text-gray-600 text-sm font-medium">
+                Hours This Week
+              </p>
+              <p className="text-2xl font-bold text-gray-900 mt-1">
+                {performanceData.weeklyStats.hoursThisWeek}
+              </p>
+              <p className="text-blue-600 text-xs font-medium mt-1">
+                Target: 28-56
+              </p>
             </div>
             <div className="bg-gray-50 p-4 rounded-xl">
               <p className="text-gray-600 text-sm font-medium">Current Phase</p>
@@ -1214,60 +1474,80 @@ const StudyTracker = () => {
             <BarChart3 className="text-blue-600" />
             Phase Progress & Targets
           </h2>
-                    
+
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-            {studyPlan.phases.map(phase => {
+            {studyPlan.phases.map((phase) => {
               const phaseProgress = performanceData.phaseProgress[phase.id];
-              const progressPercentage = (phaseProgress.completed / phaseProgress.total) * 100;
+              const progressPercentage =
+                (phaseProgress.completed / phaseProgress.total) * 100;
               const isCurrentPhase = performanceData.currentPhase === phase.id;
-              
+
               return (
-                <div 
+                <div
                   key={phase.id}
                   className={`p-5 rounded-xl cursor-pointer transition-all duration-300 border-2 ${
-                    selectedPhase === phase.id 
-                      ? 'border-blue-500 bg-blue-50 transform scale-105' 
-                      : 'border-gray-200 bg-white hover:border-gray-300 hover:shadow-md'
+                    selectedPhase === phase.id
+                      ? "border-blue-500 bg-blue-50 transform scale-105"
+                      : "border-gray-200 bg-white hover:border-gray-300 hover:shadow-md"
                   } ${
-                    isCurrentPhase ? 'ring-2 ring-yellow-400 ring-opacity-50' : ''
+                    isCurrentPhase
+                      ? "ring-2 ring-yellow-400 ring-opacity-50"
+                      : ""
                   }`}
                   onClick={() => setSelectedPhase(phase.id)}
                 >
                   <div className="flex justify-between items-start mb-3">
-                    <h3 className="font-bold text-lg text-gray-900">{phase.name}</h3>
-                    {isCurrentPhase && <Star className="w-5 h-5 text-yellow-500" />}
+                    <h3 className="font-bold text-lg text-gray-900">
+                      {phase.name}
+                    </h3>
+                    {isCurrentPhase && (
+                      <Star className="w-5 h-5 text-yellow-500" />
+                    )}
                   </div>
-                  <p className="text-sm text-gray-600 font-medium mb-1">{phase.duration}</p>
-                  <p className="text-xs text-gray-500 mb-4">{phase.startDate} - {phase.endDate}</p>
-                  
+                  <p className="text-sm text-gray-600 font-medium mb-1">
+                    {phase.duration}
+                  </p>
+                  <p className="text-xs text-gray-500 mb-4">
+                    {phase.startDate} - {phase.endDate}
+                  </p>
+
                   {/* Progress Bar */}
                   <div className="mb-4">
                     <div className="flex justify-between text-xs text-gray-600 mb-2">
                       <span className="font-medium">Progress</span>
-                      <span className="font-medium">{phaseProgress.completed}/{phaseProgress.total} days</span>
+                      <span className="font-medium">
+                        {phaseProgress.completed}/{phaseProgress.total} days
+                      </span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
+                      <div
                         className="bg-blue-500 h-2 rounded-full transition-all duration-500"
                         style={{ width: `${progressPercentage}%` }}
                       ></div>
                     </div>
-                    <p className="text-xs text-center mt-1 text-gray-600 font-medium">{progressPercentage.toFixed(1)}%</p>
+                    <p className="text-xs text-center mt-1 text-gray-600 font-medium">
+                      {progressPercentage.toFixed(1)}%
+                    </p>
                   </div>
-                  
+
                   {/* Weekly Targets */}
                   <div className="mb-4 text-xs bg-gray-50 p-3 rounded-lg">
-                    <p className="font-semibold text-gray-700 mb-2">Weekly Targets:</p>
+                    <p className="font-semibold text-gray-700 mb-2">
+                      Weekly Targets:
+                    </p>
                     <div className="space-y-1 text-gray-600">
                       <p>Questions: {phase.weeklyTargets.questions}</p>
                       <p>Accuracy: {phase.weeklyTargets.accuracy}</p>
                       <p>Hours: {phase.weeklyTargets.studyHours}</p>
                     </div>
                   </div>
-                                
+
                   <div className="flex flex-wrap gap-2">
                     {phase.subjects.map((subject, idx) => (
-                      <span key={idx} className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-lg font-medium">
+                      <span
+                        key={idx}
+                        className="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-lg font-medium"
+                      >
                         {subject}
                       </span>
                     ))}
@@ -1280,7 +1560,6 @@ const StudyTracker = () => {
 
         {/* Today's Schedule */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    
           {/* Current Day Schedule */}
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <div className="flex items-center justify-between mb-6">
@@ -1289,10 +1568,16 @@ const StudyTracker = () => {
                 Day {currentDay} Schedule
               </h2>
               <div className="text-right">
-                <div className="text-lg font-semibold text-gray-900">{currentDayData.date}</div>
-                <div className="text-sm text-gray-600">{currentDayData.phase}</div>
+                <div className="text-lg font-semibold text-gray-900">
+                  {currentDayData.date}
+                </div>
+                <div className="text-sm text-gray-600">
+                  {currentDayData.phase}
+                </div>
                 {currentDayData.week && (
-                  <div className="text-xs text-gray-500">Week {currentDayData.week}</div>
+                  <div className="text-xs text-gray-500">
+                    Week {currentDayData.week}
+                  </div>
                 )}
               </div>
             </div>
@@ -1300,8 +1585,12 @@ const StudyTracker = () => {
             {/* Focus Area */}
             {currentDayData.focus && (
               <div className="mb-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl border border-green-200">
-                <p className="text-sm text-green-700 font-semibold">Today's Focus:</p>
-                <p className="text-gray-800 font-medium">{currentDayData.focus}</p>
+                <p className="text-sm text-green-700 font-semibold">
+                  Today's Focus:
+                </p>
+                <p className="text-gray-800 font-medium">
+                  {currentDayData.focus}
+                </p>
               </div>
             )}
 
@@ -1311,8 +1600,12 @@ const StudyTracker = () => {
                   <Target className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <p className="font-semibold text-sm text-gray-600">Questions Target</p>
-                  <p className="text-xl font-bold text-gray-900">{currentDayData.questions}</p>
+                  <p className="font-semibold text-sm text-gray-600">
+                    Questions Target
+                  </p>
+                  <p className="text-xl font-bold text-gray-900">
+                    {currentDayData.questions}
+                  </p>
                 </div>
               </div>
 
@@ -1321,8 +1614,12 @@ const StudyTracker = () => {
                   <Clock className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <p className="font-semibold text-sm text-gray-600">Study Hours</p>
-                  <p className="text-xl font-bold text-gray-900">{currentDayData.studyHours}h</p>
+                  <p className="font-semibold text-sm text-gray-600">
+                    Study Hours
+                  </p>
+                  <p className="text-xl font-bold text-gray-900">
+                    {currentDayData.studyHours}h
+                  </p>
                 </div>
               </div>
             </div>
@@ -1335,7 +1632,9 @@ const StudyTracker = () => {
                   Mock Test Day!
                 </p>
                 {currentDayData.mockTestDetails && (
-                  <p className="text-gray-700 text-sm mt-1">{currentDayData.mockTestDetails}</p>
+                  <p className="text-gray-700 text-sm mt-1">
+                    {currentDayData.mockTestDetails}
+                  </p>
                 )}
               </div>
             )}
@@ -1343,13 +1642,20 @@ const StudyTracker = () => {
             {/* Schedule */}
             <div className="space-y-3">
               {currentDayData.schedule.map((session, idx) => (
-                <div key={idx} className="p-4 bg-gray-50 rounded-xl border-l-4 border-blue-500 hover:bg-gray-100 transition-colors">
+                <div
+                  key={idx}
+                  className="p-4 bg-gray-50 rounded-xl border-l-4 border-blue-500 hover:bg-gray-100 transition-colors"
+                >
                   <div className="flex justify-between items-start">
                     <div className="flex-1">
-                      <p className="font-semibold text-blue-600">{session.time}</p>
-                      <p className="text-sm text-gray-700 mt-1">{session.topic}</p>
+                      <p className="font-semibold text-blue-600">
+                        {session.time}
+                      </p>
+                      <p className="text-sm text-gray-700 mt-1">
+                        {session.topic}
+                      </p>
                     </div>
-                    <button 
+                    <button
                       className="text-green-600 hover:text-green-700 transition-colors ml-2 p-2 hover:bg-green-50 rounded-lg"
                       onClick={() => setCurrentSession(session.topic)}
                       title="Start this session"
@@ -1364,8 +1670,12 @@ const StudyTracker = () => {
             {/* Evening Review */}
             {currentDayData.eveningReview && (
               <div className="mt-6 p-4 bg-yellow-50 rounded-xl border border-yellow-200">
-                <p className="text-sm text-yellow-700 font-semibold">Evening Review:</p>
-                <p className="text-gray-700 text-sm mt-1">{currentDayData.eveningReview}</p>
+                <p className="text-sm text-yellow-700 font-semibold">
+                  Evening Review:
+                </p>
+                <p className="text-gray-700 text-sm mt-1">
+                  {currentDayData.eveningReview}
+                </p>
               </div>
             )}
           </div>
@@ -1381,22 +1691,28 @@ const StudyTracker = () => {
               <div className="text-5xl font-mono font-bold text-gray-900 mb-2">
                 {formatTime(timerSeconds)}
               </div>
-              <p className="text-gray-600">{currentSession || 'Select a session to start'}</p>
+              <p className="text-gray-600">
+                {currentSession || "Select a session to start"}
+              </p>
             </div>
 
             <div className="flex justify-center gap-4 mb-6">
               <button
                 onClick={() => setTimerActive(!timerActive)}
                 className={`px-6 py-3 rounded-xl font-semibold flex items-center gap-2 transition-all ${
-                  timerActive 
-                    ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg' 
-                    : 'bg-green-500 hover:bg-green-600 text-white shadow-lg'
+                  timerActive
+                    ? "bg-red-500 hover:bg-red-600 text-white shadow-lg"
+                    : "bg-green-500 hover:bg-green-600 text-white shadow-lg"
                 }`}
               >
-                {timerActive ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
-                {timerActive ? 'Pause' : 'Start'}
+                {timerActive ? (
+                  <Pause className="w-5 h-5" />
+                ) : (
+                  <Play className="w-5 h-5" />
+                )}
+                {timerActive ? "Pause" : "Start"}
               </button>
-                            
+
               <button
                 onClick={() => {
                   setTimerActive(false);
@@ -1411,25 +1727,31 @@ const StudyTracker = () => {
 
             {/* Quick Progress Input */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-gray-900">Log Today's Progress</h3>
-              
+              <h3 className="text-lg font-semibold text-gray-900">
+                Log Today's Progress
+              </h3>
+
               {/* Subject-wise targets */}
               <div className="bg-gray-50 p-4 rounded-xl mb-4">
-                <p className="text-sm text-gray-700 font-medium mb-2">Today's Subject Targets:</p>
+                <p className="text-sm text-gray-700 font-medium mb-2">
+                  Today's Subject Targets:
+                </p>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   {currentDayData.topics.slice(0, 4).map((topic, idx) => (
                     <div key={idx} className="text-gray-600">
-                      • {topic.split(' - ')[0]}
+                      • {topic.split(" - ")[0]}
                     </div>
                   ))}
                 </div>
               </div>
-                            
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-gray-700 font-medium mb-1">
                     Questions Completed
-                    <span className="text-green-600 ml-1">(Target: {currentDayData.questions})</span>
+                    <span className="text-green-600 ml-1">
+                      (Target: {currentDayData.questions})
+                    </span>
                   </label>
                   <input
                     type="number"
@@ -1438,12 +1760,17 @@ const StudyTracker = () => {
                     max={currentDayData.questions * 2}
                   />
                 </div>
-                                
+
                 <div>
                   <label className="block text-sm text-gray-700 font-medium mb-1">
                     Accuracy %
                     <span className="text-purple-600 ml-1">
-                      (Target: {studyPlan.successMetrics[performanceData.currentPhase]?.accuracy})
+                      (Target:{" "}
+                      {
+                        studyPlan.successMetrics[performanceData.currentPhase]
+                          ?.accuracy
+                      }
+                      )
                     </span>
                   </label>
                   <input
@@ -1455,11 +1782,13 @@ const StudyTracker = () => {
                   />
                 </div>
               </div>
-              
+
               <div>
                 <label className="block text-sm text-gray-700 font-medium mb-1">
                   Hours Studied
-                  <span className="text-orange-600 ml-1">(Target: {currentDayData.studyHours}h)</span>
+                  <span className="text-orange-600 ml-1">
+                    (Target: {currentDayData.studyHours}h)
+                  </span>
                 </label>
                 <input
                   type="number"
@@ -1472,7 +1801,9 @@ const StudyTracker = () => {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-700 font-medium mb-1">Notes (Optional)</label>
+                <label className="block text-sm text-gray-700 font-medium mb-1">
+                  Notes (Optional)
+                </label>
                 <textarea
                   className="w-full px-4 py-3 bg-white border border-gray-300 rounded-xl text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none transition-all"
                   rows="3"
@@ -1480,14 +1811,21 @@ const StudyTracker = () => {
                 />
               </div>
 
-              <button 
-                onClick={() => markDayComplete(currentDay, currentDayData.questions, 85, currentDayData.studyHours)}
+              <button
+                onClick={() =>
+                  markDayComplete(
+                    currentDay,
+                    currentDayData.questions,
+                    85,
+                    currentDayData.studyHours
+                  )
+                }
                 className="w-full px-4 py-3 bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2 shadow-lg"
               >
                 <CheckCircle className="w-5 h-5" />
                 Complete Day {currentDay}
               </button>
-              
+
               {completedDays.has(currentDay) && (
                 <div className="text-center text-green-600 text-sm flex items-center justify-center gap-2 bg-green-50 p-3 rounded-xl">
                   <CheckCircle className="w-4 h-4" />
@@ -1524,92 +1862,116 @@ const StudyTracker = () => {
               </div>
             </div>
           </div>
-          
+
           {/* Phase indicators */}
           <div className="mb-4 grid grid-cols-4 gap-2 text-xs">
             {studyPlan.phases.map((phase, idx) => {
-              const startDay = idx === 0 ? 1 : studyPlan.phases.slice(0, idx).reduce((sum, p) => sum + p.totalDays, 1);
+              const startDay =
+                idx === 0
+                  ? 1
+                  : studyPlan.phases
+                      .slice(0, idx)
+                      .reduce((sum, p) => sum + p.totalDays, 1);
               const endDay = startDay + phase.totalDays - 1;
               return (
-                <div key={phase.id} className={`p-2 rounded text-center ${phase.color} bg-opacity-20 border border-opacity-30`}>
+                <div
+                  key={phase.id}
+                  className={`p-2 rounded text-center ${phase.color} bg-opacity-20 border border-opacity-30`}
+                >
                   <div className="font-semibold">{phase.name}</div>
-                  <div className="text-xs opacity-75">Days {startDay}-{endDay}</div>
+                  <div className="text-xs opacity-75">
+                    Days {startDay}-{endDay}
+                  </div>
                 </div>
               );
             })}
           </div>
-                    
+
           <div className="grid grid-cols-7 gap-1 text-center">
-            {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-              <div key={day} className="p-2 font-semibold text-gray-400 text-sm">
+            {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+              <div
+                key={day}
+                className="p-2 font-semibold text-gray-400 text-sm"
+              >
                 {day}
               </div>
             ))}
-            
+
             {/* Empty cells to align August 13, 2025 (Wednesday) properly */}
-            {Array.from({length: 3}, (_, i) => (
+            {Array.from({ length: 3 }, (_, i) => (
               <div key={`empty-${i}`} className="p-2"></div>
             ))}
-                        
-            {Array.from({length: Math.min(49, 172)}, (_, i) => i + 1).map(day => {
-              const dayData = studyPlan.dailySchedule[day] || getCurrentDayData();
-              const isWeekend = dayData.isWeekend;
-              const isMockTest = dayData.mockTest;
-              
-              return (
-                <div
-                  key={day}
-                  className={`p-2 rounded-lg cursor-pointer transition-all relative border ${
-                    day === currentDay 
-                      ? 'bg-blue-500 text-white border-blue-600 ring-2 ring-blue-400 transform scale-105' 
-                      : completedDays.has(day)
-                      ? 'bg-green-500 text-white border-green-600 hover:bg-green-600'
-                      : day < currentDay
-                      ? 'bg-red-400 text-white border-red-500 hover:bg-red-500'
-                      : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50 hover:border-gray-300'
-                  } ${isWeekend ? 'ring-1 ring-yellow-400/30' : ''}`}
-                  onClick={() => day <= 172 && setCurrentDay(day)}
-                  title={`Day ${day}: ${dayData.focus || dayData.phase} - ${dayData.questions} questions`}
-                >
-                  <div className="font-semibold text-sm">{day}</div>
-                  
-                  {/* Icons */}
-                  <div className="flex justify-center items-center gap-1 mt-1">
-                    {completedDays.has(day) && (
-                      <CheckCircle className="w-3 h-3 text-green-200" />
-                    )}
-                    {day === currentDay && (
-                      <Star className="w-3 h-3 text-yellow-300" />
-                    )}
-                    {isMockTest && (
-                      <Trophy className="w-3 h-3 text-orange-300" />
-                    )}
+
+            {Array.from({ length: Math.min(49, 172) }, (_, i) => i + 1).map(
+              (day) => {
+                const dayData =
+                  studyPlan.dailySchedule[day] || getCurrentDayData();
+                const isWeekend = dayData.isWeekend;
+                const isMockTest = dayData.mockTest;
+
+                return (
+                  <div
+                    key={day}
+                    className={`p-2 rounded-lg cursor-pointer transition-all relative border ${
+                      day === currentDay
+                        ? "bg-blue-500 text-white border-blue-600 ring-2 ring-blue-400 transform scale-105"
+                        : completedDays.has(day)
+                        ? "bg-green-500 text-white border-green-600 hover:bg-green-600"
+                        : day < currentDay
+                        ? "bg-red-400 text-white border-red-500 hover:bg-red-500"
+                        : "bg-white text-gray-700 border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                    } ${isWeekend ? "ring-1 ring-yellow-400/30" : ""}`}
+                    onClick={() => day <= 172 && setCurrentDay(day)}
+                    title={`Day ${day}: ${dayData.focus || dayData.phase} - ${
+                      dayData.questions
+                    } questions`}
+                  >
+                    <div className="font-semibold text-sm">{day}</div>
+
+                    {/* Icons */}
+                    <div className="flex justify-center items-center gap-1 mt-1">
+                      {completedDays.has(day) && (
+                        <CheckCircle className="w-3 h-3 text-green-200" />
+                      )}
+                      {day === currentDay && (
+                        <Star className="w-3 h-3 text-yellow-300" />
+                      )}
+                      {isMockTest && (
+                        <Trophy className="w-3 h-3 text-orange-300" />
+                      )}
+                    </div>
+
+                    {/* Question count indicator */}
+                    <div className="text-xs opacity-75 mt-1">
+                      {dayData.questions}q
+                    </div>
                   </div>
-                  
-                  {/* Question count indicator */}
-                  <div className="text-xs opacity-75 mt-1">
-                    {dayData.questions}q
-                  </div>
-                </div>
-              );
-            })}
+                );
+              }
+            )}
           </div>
-          
+
           {/* Show more days button */}
           {currentDay > 35 && (
             <div className="mt-4 text-center">
-              <button 
+              <button
                 className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-sm"
-                onClick={() => {/* Implement pagination */}}
+                onClick={() => {
+                  /* Implement pagination */
+                }}
               >
-                Show Days {Math.max(1, currentDay - 35)} - {Math.min(172, currentDay + 35)}
+                Show Days {Math.max(1, currentDay - 35)} -{" "}
+                {Math.min(172, currentDay + 35)}
               </button>
             </div>
           )}
-          
+
           {/* Calendar legend */}
           <div className="mt-4 text-xs text-gray-400 text-center">
-            <p>🏆 = Mock Test Day | Weekend days have yellow border | Numbers show question targets</p>
+            <p>
+              🏆 = Mock Test Day | Weekend days have yellow border | Numbers
+              show question targets
+            </p>
           </div>
         </div>
 
@@ -1622,7 +1984,7 @@ const StudyTracker = () => {
           >
             Previous Day
           </button>
-                    
+
           <button
             onClick={() => setCurrentDay(Math.min(172, currentDay + 1))}
             disabled={currentDay === 172}
