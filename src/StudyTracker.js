@@ -927,7 +927,14 @@ const StudyTracker = () => {
       setUsers(updatedUsers);
       localStorage.setItem("studyTracker_users", JSON.stringify(updatedUsers));
     }
-  }, [currentUser, users, currentDay, completedDays, dailyProgress, selectedPhase]);
+  }, [
+    currentUser,
+    users,
+    currentDay,
+    completedDays,
+    dailyProgress,
+    selectedPhase,
+  ]);
 
   // Auto-save user data when state changes
   useEffect(() => {
@@ -1041,13 +1048,13 @@ const StudyTracker = () => {
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <BookOpen className="w-8 h-8 text-white" />
+        <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-8 w-full max-w-md">
+          <div className="text-center mb-6 sm:mb-8">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+              <BookOpen className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-gray-800">Study Tracker</h1>
-            <p className="text-gray-600 mt-2">Track your journey to Top 10</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-800">Study Tracker</h1>
+            <p className="text-sm sm:text-base text-gray-600 mt-2">Track your journey to Top 10</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -1128,13 +1135,13 @@ const StudyTracker = () => {
 
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <UserPlus className="w-8 h-8 text-white" />
+        <div className="bg-white rounded-2xl shadow-xl p-6 sm:p-8 w-full max-w-md">
+          <div className="text-center mb-6 sm:mb-8">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+              <UserPlus className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-gray-800">Create Account</h1>
-            <p className="text-gray-600 mt-2">Start your study journey</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-gray-800">Create Account</h1>
+            <p className="text-sm sm:text-base text-gray-600 mt-2">Start your study journey</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -1226,44 +1233,47 @@ const StudyTracker = () => {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center">
-                <BookOpen className="w-6 h-6 text-white" />
+            <div className="flex items-center gap-2 sm:gap-4">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-500 rounded-xl flex items-center justify-center">
+                <BookOpen className="w-4 h-4 sm:w-6 sm:h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">
+                <h1 className="text-lg sm:text-2xl font-bold text-gray-900">
                   Study Tracker
                 </h1>
-                <p className="text-sm text-gray-600">
+                <p className="text-xs sm:text-sm text-gray-600 hidden sm:block">
                   Target: {users[currentUser]?.targetRank || "Top 10"} | Journey
                   to Excellence
+                </p>
+                <p className="text-xs text-gray-600 sm:hidden">
+                  {users[currentUser]?.targetRank || "Top 10"}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-2 sm:gap-6">
               <div className="text-right">
-                <div className="text-2xl font-bold text-blue-600">
+                <div className="text-lg sm:text-2xl font-bold text-blue-600">
                   Day {currentDay}/172
                 </div>
-                <div className="text-sm text-gray-500">
+                <div className="text-xs sm:text-sm text-gray-500">
                   {Math.round((currentDay / 172) * 100)}% Complete
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2 text-sm text-gray-600">
+              <div className="flex items-center gap-1 sm:gap-3">
+                <div className="hidden sm:flex items-center gap-2 text-sm text-gray-600">
                   <User className="w-4 h-4" />
                   {currentUser}
                 </div>
                 <button
                   onClick={handleLogout}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1 sm:py-2 text-xs sm:text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
                 >
-                  <LogOut className="w-4 h-4" />
-                  Logout
+                  <LogOut className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <span className="hidden sm:inline">Logout</span>
                 </button>
               </div>
             </div>
@@ -1272,9 +1282,9 @@ const StudyTracker = () => {
       </div>
 
       {/* Main Dashboard */}
-      <div className="max-w-7xl mx-auto p-6 space-y-6">
+      <div className="max-w-7xl mx-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
         {/* Performance Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
               <div>
@@ -1294,32 +1304,32 @@ const StudyTracker = () => {
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm font-medium">
+              <div className="flex-1 min-w-0">
+                <p className="text-gray-600 text-xs sm:text-sm font-medium">
                   Questions Solved
                 </p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">
+                <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 truncate">
                   {performanceData.totalQuestionsCompleted.toLocaleString()}
                 </p>
                 <p className="text-blue-600 text-xs font-medium mt-1">
                   Target: 26,000
                 </p>
               </div>
-              <div className="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center">
-                <Target className="w-6 h-6 text-blue-600" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-50 rounded-xl flex items-center justify-center flex-shrink-0 ml-2">
+                <Target className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm font-medium">
+              <div className="flex-1 min-w-0">
+                <p className="text-gray-600 text-xs sm:text-sm font-medium">
                   Average Accuracy
                 </p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">
+                <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 truncate">
                   {performanceData.averageAccuracy.toFixed(1)}%
                 </p>
                 <p className="text-purple-600 text-xs font-medium mt-1">
@@ -1330,84 +1340,84 @@ const StudyTracker = () => {
                   }
                 </p>
               </div>
-              <div className="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center">
-                <TrendingUp className="w-6 h-6 text-purple-600" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-50 rounded-xl flex items-center justify-center flex-shrink-0 ml-2">
+                <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm font-medium">Study Hours</p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">
+              <div className="flex-1 min-w-0">
+                <p className="text-gray-600 text-xs sm:text-sm font-medium">Study Hours</p>
+                <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 truncate">
                   {performanceData.totalStudyHours}
                 </p>
                 <p className="text-orange-600 text-xs font-medium mt-1">
                   Target: 1,088
                 </p>
               </div>
-              <div className="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center">
-                <Clock className="w-6 h-6 text-orange-600" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange-50 rounded-xl flex items-center justify-center flex-shrink-0 ml-2">
+                <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-orange-600" />
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
             <div className="flex items-center justify-between">
-              <div>
-                <p className="text-gray-600 text-sm font-medium">
+              <div className="flex-1 min-w-0">
+                <p className="text-gray-600 text-xs sm:text-sm font-medium">
                   Current Streak
                 </p>
-                <p className="text-2xl font-bold text-gray-900 mt-1">
+                <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1 truncate">
                   {performanceData.currentStreak}
                 </p>
                 <p className="text-indigo-600 text-xs font-medium mt-1">
                   Mock Tests: {performanceData.mockTestsCompleted}
                 </p>
               </div>
-              <div className="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center">
-                <Star className="w-6 h-6 text-indigo-600" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-50 rounded-xl flex items-center justify-center flex-shrink-0 ml-2">
+                <Star className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Weekly Progress Card */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-            <Calendar className="text-blue-600" />
-            Week {performanceData.weeklyStats.currentWeek} Progress
+        <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6 flex items-center gap-2">
+            <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+            <span className="truncate">Week {performanceData.weeklyStats.currentWeek} Progress</span>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gray-50 p-4 rounded-xl">
-              <p className="text-gray-600 text-sm font-medium">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div className="bg-gray-50 p-3 sm:p-4 rounded-xl">
+              <p className="text-gray-600 text-xs sm:text-sm font-medium">
                 Questions This Week
               </p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">
+              <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
                 {performanceData.weeklyStats.questionsThisWeek}
               </p>
               <p className="text-blue-600 text-xs font-medium mt-1">
                 Target: 1,400-1,800
               </p>
             </div>
-            <div className="bg-gray-50 p-4 rounded-xl">
-              <p className="text-gray-600 text-sm font-medium">
+            <div className="bg-gray-50 p-3 sm:p-4 rounded-xl">
+              <p className="text-gray-600 text-xs sm:text-sm font-medium">
                 Hours This Week
               </p>
-              <p className="text-2xl font-bold text-gray-900 mt-1">
+              <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
                 {performanceData.weeklyStats.hoursThisWeek}
               </p>
               <p className="text-blue-600 text-xs font-medium mt-1">
                 Target: 28-56
               </p>
             </div>
-            <div className="bg-gray-50 p-4 rounded-xl">
-              <p className="text-gray-600 text-sm font-medium">Current Phase</p>
-              <p className="text-xl font-bold text-gray-900 mt-1">
+            <div className="bg-gray-50 p-3 sm:p-4 rounded-xl sm:col-span-2 lg:col-span-1">
+              <p className="text-gray-600 text-xs sm:text-sm font-medium">Current Phase</p>
+              <p className="text-lg sm:text-xl font-bold text-gray-900 mt-1">
                 Phase {performanceData.currentPhase}
               </p>
-              <p className="text-blue-600 text-xs font-medium mt-1">
+              <p className="text-blue-600 text-xs font-medium mt-1 truncate">
                 {studyPlan.phases[performanceData.currentPhase - 1]?.name}
               </p>
             </div>
@@ -1415,13 +1425,13 @@ const StudyTracker = () => {
         </div>
 
         {/* Phase Progress */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-            <BarChart3 className="text-blue-600" />
-            Phase Progress & Targets
+        <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
+          <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6 flex items-center gap-2">
+            <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600" />
+            <span className="truncate">Phase Progress & Targets</span>
           </h2>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {studyPlan.phases.map((phase) => {
               const phaseProgress = performanceData.phaseProgress[phase.id];
               const progressPercentage =
@@ -1505,19 +1515,19 @@ const StudyTracker = () => {
         </div>
 
         {/* Today's Schedule */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {/* Current Day Schedule */}
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-                <Calendar className="text-green-600" />
-                Day {currentDay} Schedule
+          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 sm:mb-6 gap-2">
+              <h2 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+                <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-green-600" />
+                <span className="truncate">Day {currentDay} Schedule</span>
               </h2>
-              <div className="text-right">
-                <div className="text-lg font-semibold text-gray-900">
+              <div className="text-left sm:text-right">
+                <div className="text-base sm:text-lg font-semibold text-gray-900 truncate">
                   {currentDayData.date}
                 </div>
-                <div className="text-sm text-gray-600">
+                <div className="text-xs sm:text-sm text-gray-600 truncate">
                   {currentDayData.phase}
                 </div>
                 {currentDayData.week && (
@@ -1540,30 +1550,30 @@ const StudyTracker = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div className="flex items-center gap-3 p-4 bg-blue-50 rounded-xl">
-                <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
-                  <Target className="w-5 h-5 text-white" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
+              <div className="flex items-center gap-2 sm:gap-3 p-3 sm:p-4 bg-blue-50 rounded-xl">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Target className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                 </div>
-                <div>
-                  <p className="font-semibold text-sm text-gray-600">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-xs sm:text-sm text-gray-600">
                     Questions Target
                   </p>
-                  <p className="text-xl font-bold text-gray-900">
+                  <p className="text-lg sm:text-xl font-bold text-gray-900 truncate">
                     {currentDayData.questions}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 p-4 bg-purple-50 rounded-xl">
-                <div className="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
-                  <Clock className="w-5 h-5 text-white" />
+              <div className="flex items-center gap-2 sm:gap-3 p-3 sm:p-4 bg-purple-50 rounded-xl">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                 </div>
-                <div>
-                  <p className="font-semibold text-sm text-gray-600">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold text-xs sm:text-sm text-gray-600">
                     Study Hours
                   </p>
-                  <p className="text-xl font-bold text-gray-900">
+                  <p className="text-lg sm:text-xl font-bold text-gray-900 truncate">
                     {currentDayData.studyHours}h
                   </p>
                 </div>
@@ -1627,36 +1637,36 @@ const StudyTracker = () => {
           </div>
 
           {/* Study Timer & Progress */}
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-            <h2 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-              <Clock className="text-orange-600" />
-              Study Timer
+          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900 mb-4 sm:mb-6 flex items-center gap-2">
+              <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-orange-600" />
+              <span className="truncate">Study Timer</span>
             </h2>
 
-            <div className="text-center mb-6">
-              <div className="text-5xl font-mono font-bold text-gray-900 mb-2">
+            <div className="text-center mb-4 sm:mb-6">
+              <div className="text-3xl sm:text-4xl lg:text-5xl font-mono font-bold text-gray-900 mb-2">
                 {formatTime(timerSeconds)}
               </div>
-              <p className="text-gray-600">
+              <p className="text-sm sm:text-base text-gray-600 truncate px-2">
                 {currentSession || "Select a session to start"}
               </p>
             </div>
 
-            <div className="flex justify-center gap-4 mb-6">
+            <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mb-4 sm:mb-6">
               <button
                 onClick={() => setTimerActive(!timerActive)}
-                className={`px-6 py-3 rounded-xl font-semibold flex items-center gap-2 transition-all ${
+                className={`px-4 sm:px-6 py-2 sm:py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all ${
                   timerActive
                     ? "bg-red-500 hover:bg-red-600 text-white shadow-lg"
                     : "bg-green-500 hover:bg-green-600 text-white shadow-lg"
                 }`}
               >
                 {timerActive ? (
-                  <Pause className="w-5 h-5" />
+                  <Pause className="w-4 h-4 sm:w-5 sm:h-5" />
                 ) : (
-                  <Play className="w-5 h-5" />
+                  <Play className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
-                {timerActive ? "Pause" : "Start"}
+                <span className="text-sm sm:text-base">{timerActive ? "Pause" : "Start"}</span>
               </button>
 
               <button
@@ -1664,10 +1674,10 @@ const StudyTracker = () => {
                   setTimerActive(false);
                   setTimerSeconds(0);
                 }}
-                className="px-6 py-3 bg-gray-500 hover:bg-gray-600 text-white rounded-xl font-semibold flex items-center gap-2 transition-all shadow-lg"
+                className="px-4 sm:px-6 py-2 sm:py-3 bg-gray-500 hover:bg-gray-600 text-white rounded-xl font-semibold flex items-center justify-center gap-2 transition-all shadow-lg"
               >
-                <RotateCcw className="w-5 h-5" />
-                Reset
+                <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />
+                <span className="text-sm sm:text-base">Reset</span>
               </button>
             </div>
 
@@ -1783,34 +1793,34 @@ const StudyTracker = () => {
         </div>
 
         {/* Calendar View */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-              <Calendar className="text-indigo-600" />
-              Study Calendar - 172 Days Journey
+        <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-gray-100">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4 sm:mb-6 gap-3">
+            <h2 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+              <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600" />
+              <span className="truncate">Study Calendar - 172 Days</span>
             </h2>
-            <div className="flex items-center gap-4 text-sm">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm">
+              <div className="flex items-center gap-1 sm:gap-2">
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-full"></div>
                 <span className="text-gray-600">Completed</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+              <div className="flex items-center gap-1 sm:gap-2">
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-blue-500 rounded-full"></div>
                 <span className="text-gray-600">Current</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-red-400 rounded-full"></div>
+              <div className="flex items-center gap-1 sm:gap-2">
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-red-400 rounded-full"></div>
                 <span className="text-gray-600">Missed</span>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
+              <div className="flex items-center gap-1 sm:gap-2">
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-gray-300 rounded-full"></div>
                 <span className="text-gray-600">Upcoming</span>
               </div>
             </div>
           </div>
 
           {/* Phase indicators */}
-          <div className="mb-4 grid grid-cols-4 gap-2 text-xs">
+          <div className="mb-3 sm:mb-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             {studyPlan.phases.map((phase, idx) => {
               const startDay =
                 idx === 0
@@ -1824,7 +1834,7 @@ const StudyTracker = () => {
                   key={phase.id}
                   className={`p-2 rounded text-center ${phase.color} bg-opacity-20 border border-opacity-30`}
                 >
-                  <div className="font-semibold">{phase.name}</div>
+                  <div className="font-semibold text-xs truncate">{phase.name}</div>
                   <div className="text-xs opacity-75">
                     Days {startDay}-{endDay}
                   </div>
@@ -1837,7 +1847,7 @@ const StudyTracker = () => {
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
               <div
                 key={day}
-                className="p-2 font-semibold text-gray-400 text-sm"
+                className="p-1 sm:p-2 font-semibold text-gray-400 text-xs sm:text-sm"
               >
                 {day}
               </div>
@@ -1922,11 +1932,11 @@ const StudyTracker = () => {
         </div>
 
         {/* Navigation */}
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
           <button
             onClick={() => setCurrentDay(Math.max(1, currentDay - 1))}
             disabled={currentDay === 1}
-            className="px-6 py-3 bg-white hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 text-gray-700 border border-gray-300 rounded-xl font-semibold transition-all shadow-sm"
+            className="px-4 sm:px-6 py-2 sm:py-3 bg-white hover:bg-gray-50 disabled:bg-gray-100 disabled:text-gray-400 text-gray-700 border border-gray-300 rounded-xl font-semibold transition-all shadow-sm text-sm sm:text-base"
           >
             Previous Day
           </button>
@@ -1934,7 +1944,7 @@ const StudyTracker = () => {
           <button
             onClick={() => setCurrentDay(Math.min(172, currentDay + 1))}
             disabled={currentDay === 172}
-            className="px-6 py-3 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-100 disabled:text-gray-400 text-white rounded-xl font-semibold transition-all shadow-lg"
+            className="px-4 sm:px-6 py-2 sm:py-3 bg-blue-500 hover:bg-blue-600 disabled:bg-gray-100 disabled:text-gray-400 text-white rounded-xl font-semibold transition-all shadow-lg text-sm sm:text-base"
           >
             Next Day
           </button>
